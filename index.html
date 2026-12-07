@@ -191,7 +191,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(242,242,239,.95);ba
 .pouch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 @media(max-width:960px){.pouch-grid{grid-template-columns:1fr;max-width:460px}}
 .pouch-item{display:flex;flex-direction:column}
-.pouch-img{width:100%;height:auto;aspect-ratio:1;display:block;transition:transform .2s}
+.pouch-img{width:100%;height:auto;aspect-ratio:1/.89;object-fit:cover;object-position:50% 100%;display:block;transition:transform .2s}
 a.pouch-item:hover .pouch-img{transform:translateY(-4px)}
 .pouch{color:var(--cream);padding:24px 24px 18px;display:flex;flex-direction:column;aspect-ratio:1/1.08;transition:transform .2s}
 a.pouch-item:hover .pouch{transform:translateY(-4px)}
@@ -267,7 +267,7 @@ a.pouch-item:hover .pouch{transform:translateY(-4px)}
 .stars{position:absolute;inset:0;z-index:0}
 .moon-art{position:absolute;right:6%;top:40px;width:230px;z-index:1;will-change:transform}
 .night-clock{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
-.night-clock .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2.4s ease infinite}
+.night-clock b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:12px;vertical-align:middle;position:relative;top:-1px;animation:pulse 2.4s ease infinite}
 .night-clock b{font-weight:800;font-size:1.1rem}
 @keyframes pulse{50%{opacity:.3}}
 .night h2{font-size:clamp(2.3rem,5vw,4rem);max-width:12em;margin:4px 0 16px}
@@ -354,6 +354,8 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
 }
 
 /* ---------- why decaf ---------- */
+#page-whydecaf h2,#page-whydecaf h3,#page-about h2{text-wrap:balance}
+#page-whydecaf p{text-wrap:pretty}
 .reasons{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--ink)}
 .reasons>div{padding:24px 28px 28px 0;border-bottom:1px solid var(--hair)}
 .reasons>div:nth-child(even){padding-left:28px;padding-right:0;border-left:1px solid var(--hair)}
@@ -392,6 +394,35 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
 .mani-wrap .mani-stack h2{font-size:clamp(2rem,4.2vw,3.5rem)}
 .mani-art{width:100%;max-width:400px;justify-self:end;height:auto}
 @media(max-width:880px){.mani-wrap{grid-template-columns:1fr;gap:24px}.mani-art{max-width:320px;justify-self:start}}
+
+/* ---------- split layouts + about art ---------- */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.split-l h2{font-size:clamp(2rem,3.6vw,3.1rem);margin-bottom:18px}
+.split-l p{max-width:30em}
+.split-l .lede{margin-bottom:16px}
+.split-l p+p{margin-top:14px}
+.split-r .mtable{max-width:none}
+.points>div{padding:22px 0 24px;border-top:1px solid var(--hair)}
+.points>div:first-child{border-top:1px solid var(--ink);padding-top:24px}
+.points>div:last-child{border-bottom:1px solid var(--hair)}
+.points .n{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--red);display:block;margin-bottom:8px}
+.points h3{margin-bottom:6px}
+.points p{color:var(--muted)}
+@media(max-width:880px){.split{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- full-width intros + two-column letter ---------- */
+#page-whydecaf .proc-head{grid-template-columns:1fr;gap:14px;margin-bottom:40px}
+#page-whydecaf .proc-head .lede{max-width:none;padding-top:0;text-wrap:wrap}
+/* Our Story: night band, one wide left-aligned column */
+.story-night{background:var(--green);position:relative;overflow:hidden;padding:84px 0 92px}
+.story-night .wrap{position:relative;z-index:2}
+.story-night .label.red,.story-night .letter .sig{color:#FF6A62}
+.story-night h2{font-size:clamp(2.4rem,6.4vw,5rem);margin:0 0 36px;max-width:none}
+.story-night .letter{border-top:0;padding-top:0;font-size:clamp(1.1rem,1.95vw,1.55rem);line-height:1.55;color:var(--cream)}
+.story-night .letter p+p{margin-top:20px}
+.story-night .letter .sig{margin-top:30px}
+/* one rule under a section label, not two */
+.rule-head+.cols3,.rule-head+.acc,.rule-head+.reasons{border-top:0}
 </style>
 </head>
 <body>
@@ -546,7 +577,7 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
       <div class="spec-row">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/></svg><div class="v">CO₂ only</div><div class="label">Method</div></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 8 4 20h12z"/><path d="M10 8l2 12"/><path d="M10 8c1-4 5-5 8-4"/><rect x="17.5" y="2.5" width="4" height="4" fill="currentColor" stroke="none"/></svg><div class="v">20 sachets</div><div class="label">Plant-based</div></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.6.7 2.6 1.7c0 2.6-5.2 1.4-5.2 4.1 0 1.1 1.1 1.7 2.6 1.7s2.6-.6 2.6-1.6"/></svg><div class="v">$1.25</div><div class="label">Per cup</div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.6.7 2.6 1.7c0 2.6-5.2 1.4-5.2 4.1 0 1.1 1.1 1.7 2.6 1.7s2.6-.6 2.6-1.6"/></svg><div class="v">$1-1.25</div><div class="label">Per cup</div></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div class="v">None</div><div class="label">Chemical solvents</div></div>
       </div>
 
@@ -579,7 +610,7 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
       <path d="M92 67a60 60 0 1 0 78 86a52 52 0 0 1-78-86z" fill="rgba(236,230,208,.85)"/>
     </svg>
     <div class="wrap">
-      <div class="night-clock"><span class="dot"></span><b id="nightTime">11:04 PM</b><span class="label" style="opacity:.7">Kettle's on. That's the point.</span></div>
+      <div class="night-clock"><b id="nightTime">11:04 PM</b><span class="label" style="opacity:.7">Kettle's on. That's the point.</span></div>
       <div class="label red">The founding 200</div>
       <h2>Get in before the kettle's famous.</h2>
       <p class="lede">The first 200 sign-ups get 15% off their first order, first access to order, and permanent bragging rights.</p>
@@ -649,25 +680,22 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
 
 <!-- ======================= ABOUT ======================= -->
 <div class="page" id="page-about">
-  <section>
+  <section class="story-night dark">
+    <div class="stars" id="storyStars" aria-hidden="true"></div>
     <div class="wrap">
       <div class="rule-head"><span class="label red">Our story</span></div>
-      <div class="story">
-        <div>
-          <h2 style="margin-bottom:28px">You're in good company</h2>
-          <div class="letter">
+      <h2>You're in good company</h2>
+      <div class="letter">
             <p>Maybe caffeine keeps you up at night. Maybe you've been advised to cut back, or you'd simply rather have less. Maybe you've just had enough for one day.</p>
             <p>Whatever your reason, you might be the one who always asks if there's a decaf. You might have passed on the pot everyone else was sharing, or heard "one cup won't hurt" from someone who doesn't have to think about it.</p>
             <p>We love tea, and we know it's no fun being the exception. Choosing decaf can mean explaining yourself, then settling for whatever's at the back of the cupboard.</p>
             <p>We wanted better for all of us. So we made Bold Leaf: full-flavoured tea, decaffeinated with CO₂ instead of chemical solvents, with DECAF printed big on the front.</p>
             <p>Here, there's nothing to explain. This tea was made with you in mind. Put the kettle on whenever you like. We're really glad you're here.</p>
             <p class="sig">From the founders of Bold Leaf</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
       <div class="rule-head"><span class="label red">What we stand for</span></div>
       <div class="cols3">
@@ -685,8 +713,10 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
   <section>
     <div class="wrap">
       <div class="rule-head"><span class="label red">Learn</span></div>
-      <h2 style="margin-bottom:16px">Why decaf?</h2>
-      <p class="lede" style="margin-bottom:36px">Tea doesn't have a closing time. Here are a few good reasons to keep it that way (you don't need one, but we like a list).</p>
+      <div class="proc-head">
+        <h2>Why decaf?</h2>
+        <p class="lede">Tea doesn't have a closing time. Here are a few good reasons to keep it that way (you don't need one, but we like a list).</p>
+      </div>
       <div class="reasons">
         <div><span class="n">01</span><h3>The kettle's already on.</h3><p>After dessert, mid-catch-up, halfway through a very good story. You want another cup, and that's the whole reason.</p></div>
         <div><span class="n">02</span><h3>You want a cup after lunch or dinner, or you're fine-tuning your sleep.</h3><p>Caffeine sticks around for hours, so a cup after lunch can still be in the room at bedtime. If you're tracking your sleep or tweaking your habits, decaf lets you keep the tea.</p></div>
@@ -701,9 +731,9 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
 
   <section class="process dark">
     <div class="wrap">
-      <div class="rule-head"><span class="label red">How it works</span></div>
+      <div class="rule-head"><span class="label red">The short, nerdy version</span></div>
       <div class="proc-head">
-        <h2>How CO₂ decaf works (the short, nerdy version)</h2>
+        <h2>How CO₂ decaf works</h2>
         <p class="lede">Think of CO₂ as a very polite bouncer. It walks the caffeine out and leaves the rest of the party where it is.</p>
       </div>
       <div class="steps s4">
@@ -718,30 +748,40 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
   <section>
     <div class="wrap">
       <div class="rule-head"><span class="label red">The alternatives</span></div>
-      <h2 style="margin-bottom:28px">The other ways to decaf tea</h2>
-      <table class="mtable">
-        <thead><tr><th>Method</th><th>What's used</th></tr></thead>
-        <tbody>
-          <tr><td><strong>CO₂ (ours)</strong></td><td>Water and pressurized carbon dioxide</td></tr>
-          <tr><td>Ethyl acetate</td><td>A solvent, often marketed as "natural" decaf</td></tr>
-          <tr><td>Methylene chloride</td><td>A chemical solvent (dichloromethane)</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top:18px;max-width:40em">Other methods are permitted and regulated, but we picked the one that uses no chemical solvents and keeps the flavour and aroma too.</p>
+      <div class="split">
+        <div class="split-l">
+          <h2>The other ways to decaf tea</h2>
+          <p>Other methods are permitted and regulated, but we picked the one that uses no chemical solvents and keeps the flavour and aroma too.</p>
+        </div>
+        <div class="split-r">
+          <table class="mtable">
+            <thead><tr><th>Method</th><th>What's used</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CO₂ (ours)</strong></td><td>Water and pressurized carbon dioxide</td></tr>
+              <tr><td>Ethyl acetate</td><td>A solvent, often marketed as "natural" decaf</td></tr>
+              <tr><td>Methylene chloride</td><td>A chemical solvent (dichloromethane)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
   <section style="padding-top:0">
     <div class="wrap">
       <div class="rule-head"><span class="label red">Why we chose CO₂</span></div>
-      <h2 style="margin-bottom:16px">One sentence, nothing hidden</h2>
-      <p class="lede" style="margin-bottom:32px">We wanted to describe what happens to our tea in one sentence: it's moistened with water, and carbon dioxide takes out the caffeine. Nothing else.</p>
-      <div class="cols3">
-        <div><span class="n">01</span><h3>Nothing else touches the leaf</h3><p>Water and CO₂. No chemical solvents.</p></div>
-        <div><span class="n">02</span><h3>It keeps the flavour</h3><p>It leaves most of what gives tea its colour, body and taste where it is.</p></div>
-        <div><span class="n">03</span><h3>We only say what we can verify</h3><p>This method makes that easy.</p></div>
+      <div class="split">
+        <div class="split-l">
+          <h2>One sentence, nothing hidden</h2>
+          <p class="lede">We wanted to describe what happens to our tea in one sentence: it's moistened with water, and carbon dioxide takes out the caffeine. Nothing else.</p>
+          <p>It isn't the easiest method to source, so it took us longer to find tea we were happy with. Every decaf process changes tea a little, and flavour is what we judge it on, so we tasted before we chose.</p>
+        </div>
+        <div class="split-r points">
+          <div><span class="n">01</span><h3>Nothing else touches the leaf</h3><p>Water and CO₂. No chemical solvents.</p></div>
+          <div><span class="n">02</span><h3>It keeps the flavour</h3><p>It leaves most of what gives tea its colour, body and taste where it is.</p></div>
+          <div><span class="n">03</span><h3>We only say what we can verify</h3><p>This method makes that easy.</p></div>
+        </div>
       </div>
-      <p style="margin-top:28px;max-width:44em">It isn't the easiest method to source, so it took us longer to find tea we were happy with. Every decaf process changes tea a little, and flavour is what we judge it on, so we tasted before we chose.</p>
     </div>
   </section>
   <div class="cta-band"><div class="wrap"><h2>Tea for any hour.</h2><p style="margin:-6px 0 22px">Join the Founding 200 and get 15% off your first order.</p><a class="btn btn-red" href="#join">Join the founding 200</a></div></div>
@@ -754,8 +794,8 @@ footer.site{background:var(--green);color:var(--cream);padding:0 0 30px}
       <div class="rule-head"><span class="label red">FAQ</span></div>
       <h2 style="margin-bottom:36px">Questions, steeped and answered</h2>
       <div class="faq-wrap acc">
-        <details><summary>Is Bold Leaf tea completely caffeine-free?</summary><div class="acc-body">No. Decaf isn't the same as caffeine-free, which is why DECAF is printed big on every pouch. If you need to avoid caffeine entirely, ask your doctor or pharmacist what's right for you.</div></details>
         <details><summary>What is CO₂ decaffeination?</summary><div class="acc-body">Pressurized carbon dioxide is passed through moistened tea leaves, where it dissolves the caffeine and carries it out. It uses no chemical solvents, and it's the method we chose for the flavour it keeps. <a href="#whydecaf"><strong>Read more</strong></a>.</div></details>
+        <details><summary>Is Bold Leaf tea completely caffeine-free?</summary><div class="acc-body">No. Decaf isn't exactly the same as caffeine-free, which is why DECAF is printed big on every pouch. Our tea contains less than 0.4% caffeine, but not completely zero. If you need to avoid caffeine entirely, ask your doctor what's right for you.</div></details>
         <details><summary>What are the teas?</summary><div class="acc-body">No Curfew is a Double Cream Earl Grey, Why Not Dinner is an English Breakfast, and Quiet Hours is a Sencha green tea. All three are CO₂-decaffeinated.</div></details>
         <details><summary>Is Double Cream Earl Grey dairy-free?</summary><div class="acc-body">Yes. The "double cream" is all in the taste - smooth and rounded - not the ingredients. No dairy.</div></details>
         <details><summary>How should I steep each tea?</summary><div class="acc-body">No Curfew and Why Not Dinner: 100°C / 212°F, 4-5 minutes. Quiet Hours: 85°C / 185°F, 3-5 minutes. One tea bag per 250 mL.</div></details>
@@ -922,8 +962,8 @@ function tick(){
   document.getElementById("heroStars").style.display = night ? "block" : "none";
 }
 tick(); setInterval(tick, 30000);
-function sprinkle(el,n){ for(let i=0;i<n;i++){ const s=document.createElement("i"); s.style.left=Math.random()*100+"%"; s.style.top=Math.random()*100+"%"; s.style.animationDuration=(2+Math.random()*3).toFixed(2)+"s"; s.style.animationDelay=(Math.random()*3).toFixed(2)+"s"; el.appendChild(s);} }
-sprinkle(document.getElementById("heroStars"),16); sprinkle(document.getElementById("nightStars"),40);
+function sprinkle(el,n){ for(let i=0;i<n;i++){ const s=document.createElement("i"); let L=Math.random()*100,T=Math.random()*100; if(el.id==="storyStars"){ while(T>9&&T<88){ T=Math.random()*100; } } if(el.id==="nightStars"){ while(T>6&&T<26&&L<72){ L=Math.random()*100; T=Math.random()*100; } } s.style.left=L+"%"; s.style.top=T+"%"; s.style.animationDuration=(2+Math.random()*3).toFixed(2)+"s"; s.style.animationDelay=(Math.random()*3).toFixed(2)+"s"; el.appendChild(s);} }
+sprinkle(document.getElementById("heroStars"),16); sprinkle(document.getElementById("nightStars"),40); sprinkle(document.getElementById("storyStars"),30);
 
 
 /* ================= QUIZ ================= */
